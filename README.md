@@ -1,152 +1,174 @@
-```css
- █████╗ ███╗   ██╗ ██████╗ ███████╗██╗     ██╗   ██╗███████╗
-██╔══██╗████╗  ██║██╔════╝ ██╔════╝██║     ██║   ██║██╔════╝
-███████║██╔██╗ ██║██║  ███╗█████╗  ██║     ██║   ██║███████╗
-██╔══██║██║╚██╗██║██║   ██║██╔══╝  ██║     ██║   ██║╚════██║
-██║  ██║██║ ╚████║╚██████╔╝███████╗███████╗╚██████╔╝███████║
-╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝ ╚══════╝╚══════╝ ╚═════╝ ╚══════╝
-██╗   ██╗██╗ ██████╗ ██╗██╗
-██║   ██║██║██╔════╝ ██║██║
-██║   ██║██║██║  ███╗██║██║
-╚██╗ ██╔╝██║██║   ██║██║██║
- ╚████╔╝ ██║╚██████╔╝██║███████╗
-  ╚═══╝  ╚═╝ ╚═════╝ ╚═╝╚══════╝
-```
+# AI-Based Threat Detection System
 
-[![Cybersecurity Projects](https://img.shields.io/badge/Cybersecurity--Projects-Project%20%2317-red?style=flat&logo=github)](https://github.com/CarterPerez-dev/Cybersecurity-Projects/tree/main/PROJECTS/advanced/ai-threat-detection)
-[![Python](https://img.shields.io/badge/Python-3.14+-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org)
-[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react&logoColor=black)](https://react.dev)
-[![License: AGPLv3](https://img.shields.io/badge/License-AGPL_v3-purple.svg)](https://www.gnu.org/licenses/agpl-3.0)
-[![Docker](https://img.shields.io/badge/Docker-ready-2496ED?style=flat&logo=docker)](https://www.docker.com)
-[![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat&logo=pytorch&logoColor=white)](https://pytorch.org)
+An intelligent cybersecurity monitoring project that uses machine learning and rule-based analysis to identify suspicious web traffic and potential security threats.
 
-> AI-powered threat detection engine that analyzes nginx access logs using a 3-model ML ensemble to classify HTTP traffic as benign or malicious in real time.
+This project explores how AI-driven anomaly detection can support web application security by analysing server logs, identifying unusual activity and presenting security alerts through a monitoring dashboard.
 
-*Learn docs located here: [Learn](https://github.com/CarterPerez-dev/Cybersecurity-Projects/edit/main/PROJECTS/advanced/ai-threat-detection/learn/)*
+## Project Overview
 
-## What It Does
+The system analyses Nginx web-server access logs and evaluates incoming requests using a combination of machine learning models and predefined security rules.
 
-- 3-model ML ensemble (Autoencoder + Random Forest + Isolation Forest) exported to ONNX for fast CPU inference
-- 4-stage async pipeline: parse raw logs, extract 35-dimensional feature vectors, score with rules + ML, dispatch alerts
-- Rule engine with ModSecurity CRS-inspired patterns (SQLi, XSS, path traversal, command injection, Log4Shell, SSRF)
-- Real-time WebSocket alert feed with live severity scoring and threat classification
-- Auto-trains on first deploy with synthetic data, retrains from the dashboard using your actual stored events
-- Deploys as a Docker sidecar alongside any nginx-based infrastructure with zero code changes
+Its main objectives are:
 
-## Quick Start
+- Identify suspicious web requests and potential attack patterns.
+- Analyse traffic using machine learning and rule-based techniques.
+- Assign risk scores and severity levels to detected events.
+- Present security events through a real-time monitoring dashboard.
+- Support testing through simulated attack traffic.
+
+## Key Features
+
+- **Machine Learning Detection:** Uses an ensemble of Autoencoder, Random Forest and Isolation Forest models.
+- **Rule-Based Analysis:** Identifies patterns associated with SQL injection, XSS, path traversal, command injection, Log4Shell and SSRF.
+- **Log Processing:** Parses server logs and extracts 35-dimensional feature vectors for analysis.
+- **Threat Classification:** Evaluates events and assigns risk scores and severity levels.
+- **Real-Time Monitoring:** Uses WebSockets to deliver security alerts to the dashboard.
+- **Model Training:** Supports initial model training with synthetic data and subsequent retraining using stored events.
+- **Attack Simulation:** Includes a development tool for generating different types of web traffic for testing.
+
+## Technology Stack
+
+| Component | Technologies |
+|---|---|
+| Backend | Python, FastAPI |
+| Frontend | React, TypeScript, Vite |
+| Machine Learning | PyTorch, Scikit-learn, ONNX Runtime |
+| Database | PostgreSQL |
+| Caching and Messaging | Redis |
+| Deployment | Docker Compose |
+
+## System Architecture
+
+The application follows a four-stage processing pipeline:
+
+1. **Log Parsing:** Reads and processes raw Nginx access logs.
+2. **Feature Extraction:** Converts requests into structured feature vectors.
+3. **Threat Detection:** Applies security rules and machine learning models to identify suspicious activity.
+4. **Alert Processing:** Stores detected events and distributes alerts through the backend.
+
+## Machine Learning Approach
+
+The detection system combines three models:
+
+- Autoencoder – helps identify unusual patterns through reconstruction error.
+- Random Forest – supports classification of known traffic patterns.
+- Isolation Forest – identifies anomalous observations.
+
+The ensemble combines model outputs to evaluate suspicious activity. The system also uses predefined security rules to identify known attack patterns.
+
+## Threat Categories
+
+The project includes detection patterns for:
+
+- SQL Injection
+- Cross-Site Scripting (XSS)
+- Path Traversal
+- Command Injection
+- Log4Shell
+- Server-Side Request Forgery (SSRF)
+- Automated scanning activity
+- Unusual traffic patterns
+
+## Risk Classification
+
+Detected events are assigned a risk score between 0.0 and 1.0.
+
+| Severity | Risk Score |
+|---|---|
+| High | 0.70 and above |
+| Medium | 0.50–0.69 |
+| Low | Below 0.50 |
+
+Higher-risk events can be stored and sent as real-time alerts for further investigation.
+
+## Running the Project
+
+### Prerequisites
+
+- Docker Desktop
+- Git
+- Python (for the attack simulation utility, if running it outside Docker)
+
+### Setup
+
+Clone this repository:
 
 ```bash
-git clone https://github.com/CarterPerez-dev/Cybersecurity-Projects.git
-cd PROJECTS/advanced/ai-threat-detection
+git clone https://github.com/Maanisha27/AI-Threat-Detection.git
+cd AI-Threat-Detection
+```
+
+Configure the environment:
+
+```bash
 cp .env.example .env
+```
+
+Start the application:
+
+```bash
 docker compose -f dev.compose.yml up -d
 ```
 
-First startup takes ~2 minutes while models train. After that, models persist to a volume and subsequent starts are instant.
+Once the services are running, access the dashboard at:
 
-Once healthy, visit `http://localhost:46969` for the dashboard.
+```text
+http://localhost:46969
+```
 
-> [!TIP]
-> This project uses [`just`](https://github.com/casey/just) as a command runner. Type `just` to see all available commands.
->
-> Install: `curl -sSf https://just.systems/install.sh | bash -s -- --to ~/.local/bin`
+The initial startup may take a few minutes while the services and machine learning models are initialized.
 
-## Simulate Attacks
+## Attack Simulation
 
-A built-in dev-log application generates realistic nginx traffic for testing:
+The project includes a development log simulator for testing different traffic scenarios.
 
 ```bash
 docker compose -f dev-log/compose.yml up -d
 python dev-log/simulate.py mixed -n 100
 ```
 
-Attack modes: `normal`, `sqli`, `xss`, `traversal`, `cmdi`, `log4shell`, `ssrf`, `scanner`, `flood`, `mixed`
+Available simulation modes include:
 
-## Stack
+`normal`, `sqli`, `xss`, `traversal`, `cmdi`, `log4shell`, `ssrf`, `scanner`, `flood`, and `mixed`.
 
-**Backend:** FastAPI (async), PostgreSQL 18, Redis 7.4, ONNX Runtime, PyTorch, scikit-learn, MLflow
+## API Endpoints
 
-**Frontend:** React 19, TypeScript, Vite, Sass, TanStack Query, Zustand
+| Endpoint | Purpose |
+|---|---|
+| `GET /health` | Service health check |
+| `GET /stats` | Threat statistics |
+| `GET /threats` | Retrieve threat events |
+| `GET /models/status` | View model status |
+| `POST /models/retrain` | Trigger model retraining |
+| `POST /ingest/batch` | Submit log entries |
+| `WS /ws/alerts` | Receive real-time alerts |
 
-**Infra:** Docker Compose, multi-stage builds, auto-training entrypoint, shared volume log tailing
+Most API endpoints require an `X-API-Key` header.
 
-## Architecture
+## Learning and Development Objectives
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                        nginx logs                           │
-│                     (shared volume)                         │
-└──────────────────────────┬──────────────────────────────────┘
-                           │
-                    PollingObserver
-                           │
-                   ┌───────▼───────┐
-                   │   Raw Queue   │
-                   └───────┬───────┘
-                           │
-              ┌────────────▼────────────┐
-              │     Stage 1: Parse      │
-              │  nginx combined format  │
-              └────────────┬────────────┘
-                           │
-              ┌────────────▼────────────┐
-              │   Stage 2: Features     │
-              │  35-dim vector + GeoIP  │
-              │  + windowed aggregates  │
-              └────────────┬────────────┘
-                           │
-              ┌────────────▼────────────┐
-              │   Stage 3: Detection    │
-              │  Rules + ML Ensemble    │
-              │  AE(40%) RF(40%) IF(20%)│
-              └────────────┬────────────┘
-                           │
-              ┌────────────▼────────────┐
-              │   Stage 4: Dispatch     │
-              │  PostgreSQL + Redis     │
-              │  pub/sub → WebSocket    │
-              └─────────────────────────┘
-```
+As part of my cybersecurity learning and project evaluation, I am exploring:
 
-Threat scores range from 0.0 to 1.0:
+- Machine learning applications in cybersecurity.
+- Network and web application threat detection.
+- Security log analysis and anomaly detection.
+- AI-assisted monitoring and alert generation.
+- Testing and evaluating detection accuracy.
+- Understanding the integration of frontend, backend and ML components.
 
-- **HIGH** (0.7+): Stored, alerted via WebSocket, block recommendation
-- **MEDIUM** (0.5-0.7): Stored, monitored
-- **LOW** (<0.5): Logged for pattern analysis
+Further development and testing will focus on understanding the implementation, evaluating detection results and exploring possible improvements.
 
-## ML Pipeline
+## Original Project and Attribution
 
-Models auto-train on first container startup using synthetic attack patterns (SQLi, XSS, path traversal, scanners, etc.) and are exported to ONNX. Validation gates enforce F1 >= 0.80 and PR-AUC >= 0.85 before deployment.
+This repository is based on the open-source **AI Threat Detection** project available in the following repository:
 
-The retrain endpoint (`POST /models/retrain`) pulls real events from the database:
-- **Reviewed events** use human-verified labels as ground truth
-- **Unreviewed events** use score-based heuristics (high score = likely attack, low score = likely normal)
-- If insufficient real data exists, synthetic samples fill the gap
+https://github.com/CarterPerez-dev/Cybersecurity-Projects
 
-## API
+The original implementation and its contributors are credited for the underlying project. This repository is maintained as a separate learning and development copy for cybersecurity education and experimentation.
 
-| Endpoint | Description |
-|----------|-------------|
-| `GET /health` | Health check |
-| `GET /stats` | Threat statistics and severity breakdown |
-| `GET /threats` | Paginated threat events with filters |
-| `GET /models/status` | Active models, detection mode, metrics |
-| `POST /models/retrain` | Trigger retraining from stored events |
-| `POST /ingest/batch` | Manual log line ingestion |
-| `WS /ws/alerts` | Real-time threat alert stream |
+The original AGPL-3.0 license is retained. Please refer to the `LICENSE` file for licensing terms.
 
-All endpoints (except health and WebSocket) require `X-API-Key` header.
+---
 
-## Status
-
-This project is fully functional and actively being polished. The core system (pipeline, ML ensemble, dashboard, real-time alerts, auto-training, attack simulation) is complete and working end to end.
-
-Learn modules are coming soon and will cover:
-- Security theory behind anomaly detection and ML-based WAFs
-- Architecture deep-dive into the async pipeline and ensemble scoring
-- Line-by-line implementation walkthrough
-- Extension challenges (GeoIP blocking, custom rule authoring, active learning)
-
-## License
-
-AGPL 3.0
+**Project Domain:** Artificial Intelligence + Cybersecurity  
+**Focus Areas:** Threat Detection, Machine Learning, Web Security and Security Monitoring
